@@ -4,6 +4,7 @@ The copied PHP client receives a temporary socket address. The router simulates
 trusted server identity and TLS metadata ONLY for this isolated test. No real
 TLS, production Apache authentication, source acquisition or inference occurs.
 """
+import argparse
 import base64
 import http.client as http_client
 from http.cookies import SimpleCookie
@@ -71,7 +72,7 @@ def require(condition, label):
         raise RuntimeError(label)
 
 
-def run():
+def run(preview_path=None):
     require(os.geteuid() != 0, "UNPRIVILEGED_WORKER_REQUIRED")
     php = shutil.which("php")
     require(php is not None, "PHP_CLI_REQUIRED")
@@ -258,6 +259,7 @@ def run():
                           any(j["id"] == pending["id"] and j["state"] == "CANCELLED" for j in queue.list()),
                           "CANCEL_HTTP")
                     check(http("PUT", "/index.php")[0] == 405, "METHOD_DENIED")
+                    preview_html = page() if preview_path is not None else None
                     # Backend unavailable: stop temporary listener, then verify fail closed.
                     stop.set()
                     thread.join(3)
@@ -267,6 +269,13 @@ def run():
                     check("Backend de test non actif" in offline and 'disabled' in offline,
                           "BACKEND_UNAVAILABLE_FAIL_CLOSED")
                     print(f"HTTP_FIXTURE_TESTS={checks}_PASS")
+                    if preview_path is not None:
+                        from preview_html import make_preview
+                        preview = make_preview(preview_html, (root / "public/style.css").read_text())
+                        with preview_path.open("x", encoding="utf-8") as output:
+                            output.write(preview)
+                        preview_path.chmod(0o600)
+                        print("STATIC_PREVIEW_CREATED=PASS")
             finally:
                 stop.set()
                 thread.join(3)
@@ -280,4 +289,7 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--preview", type=Path)
+    args = parser.parse_args()
+    run(args.preview)
