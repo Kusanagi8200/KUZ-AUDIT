@@ -1,6 +1,6 @@
 # KUZ-AUDIT - CENTRAL GOGIT WORKFLOW
 
-Status: DESIGN ONLY / AUTOMATIC PUBLICATION NOT IMPLEMENTED
+Status: MANUAL GOGIT-LITE DEVELOPMENT RECEIPTS VERIFIED / AUTOMATIC AUDIT PUBLICATION NOT IMPLEMENTED
 
 ---
 
@@ -8,7 +8,7 @@ Status: DESIGN ONLY / AUTOMATIC PUBLICATION NOT IMPLEMENTED
 
 The only publication destination is https://github.com/Kusanagi8200/KUZ-AUDIT on the verified configured branch (initial target main). Audited source repositories are read-only remotes and must never receive audit commits, issues, comments, branches or pushes.
 
-An explicit operator audit action may authorize automatic publication of that operation's validated public-safe projection only when the UI clearly signals that behavior and the repository policy permits it. AUDIT LOCAL never authorizes publication. GOGIT as a ChatGPT review command is read-only and does not authorize corrections, new publications, training or deployment. Publication logic is not active in this documentation baseline.
+An explicit operator audit action may authorize automatic publication of that operation's validated public-safe projection only when the UI clearly signals that behavior and the repository policy permits it. AUDIT LOCAL never authorizes publication. GOGIT as a ChatGPT review command is read-only and does not authorize corrections, new publications, training or deployment. Automatic audit publication logic is not active in this documentation baseline.
 
 ---
 
@@ -27,7 +27,23 @@ Use a dedicated publisher checkout and isolated narrowly scoped write credential
 
 Use a distinct publication commit from the source commit audited. A completed audit is not published until a verified remote receipt exists. A push conflict or interrupted transaction is reconciled by IDs and remote hashes before any retry; if uncertain, stop rather than force-push or overwrite a prior immutable report.
 
-Do not reuse existing root-level GOGIT publishers blindly; qualify an isolated KUZ-AUDIT-specific allowlist and adapter consistent with the project conventions. No change to existing gogit-lite configuration or other projects during this design stage.
+The future automatic audit publisher is separate from the manual development-receipt channel below and must independently qualify its own restricted credential and artifact policy.
+
+---
+
+#### **`MANUAL DEVELOPMENT RECEIPTS - GOGIT-LITE`**
+
+KUZ-AUDIT-GOGIT-02 passed on 2026-12-30. The existing FHC2 GOGIT-LITE publisher was extended with the KUZ-AUDIT allowlist entry and a separate root-operated KUZ-AUDIT Git checkout. The first public-safe receipt was independently read from GitHub after publication, and the publication commit was verified to modify only `reports/terminal/latest.txt`.
+
+- Checkout: `/root/GitHub-KUZ-AUDIT/KUZ-AUDIT`.
+- Publisher: `/usr/local/bin/gogit-lite`.
+- Remote: KUZ-AUDIT main only.
+- Receipt: [reports/terminal/latest.txt](../reports/terminal/latest.txt).
+- Verification commit: `de5fe131103b0e40bb6270a16a5ba4a2328be3ce`.
+- Feed only explicitly allowlisted bounded development status fields, such as STEP_ID, STEP_STATUS, NEXT_ACTION, numeric counts and verified safety flags. Never pipe raw shell diagnostics, infrastructure paths, credentials, private code or full audit reports into the shared publisher.
+- Verify current local checkout/remote state; synchronize safely before publication and verify the remote receipt afterward. GOGIT reads the latest development receipt and its Git provenance. It does not grant authorization for additional work.
+
+This channel is a mutable latest pointer with Git commit history, not the immutable audit archive. It does not qualify Gate 09, enable automatic publication or grant the audit worker access to Git write credentials.
 
 ---
 

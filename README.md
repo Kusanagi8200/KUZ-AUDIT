@@ -37,7 +37,8 @@ Select a section to expand or collapse its contents. All sections are closed by 
 | Runtime activation | DISABLED |
 | Live inference qualification | NOT RUN |
 | Single-audit application guard | NOT IMPLEMENTED |
-| Report publication automation | NOT IMPLEMENTED |
+| Manual GOGIT-LITE development receipts | VERIFIED - KUZ-AUDIT-GOGIT-02 |
+| Audit report publication automation | NOT IMPLEMENTED |
 | Mini-Kuzai training | NOT AUTHORIZED BY THIS PROJECT |
 | BLIND access | PROHIBITED |
 
