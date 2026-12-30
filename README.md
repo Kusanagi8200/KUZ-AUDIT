@@ -28,22 +28,16 @@ Select a section to expand or collapse its contents. All sections are closed by 
 
 | Item | State |
 | --- | --- |
-| Design baseline | DOCUMENTED |
-| GitHub repository | INITIALIZED |
-| Software implementation | PILOT SOURCE MODULE / 15 FHC2 OFFLINE TESTS PASS; UI AND QUEUE IN PREPARATION |
-| FHC2 installation | ISOLATED DIRECTORIES AND WORKER IDENTITY VERIFIED; CODE NOT DEPLOYED |
-| FHC2 technical preflight (01) | PASS - operator-reported, 2026-12-30 |
-| Repository/source qualification (02) | PASS FOR PILOT DESIGN - 11/11 GitHub refs, 9/9 public FHC2 accesses, four-file allowlist approved; manual pinned acquisition and static screening passed |
-| Runtime activation | DISABLED |
-| Live inference qualification | NOT RUN |
-| Single-audit application guard | NOT IMPLEMENTED |
-| Manual GOGIT-LITE development receipts | VERIFIED - KUZ-AUDIT-GOGIT-02 |
-| Audit report publication automation | NOT IMPLEMENTED |
-| Mini-Kuzai training | NOT AUTHORIZED BY THIS PROJECT |
-| BLIND access | PROHIBITED |
+| FHC2 local application | OPERATIONAL |
+| Static engine | QUALIFIED |
+| Extensa / Qwen4 cognitive review | QUALIFIED |
+| Multifile FULL audit | PASS |
+| Directory static audit | PASS |
+| Repository static audit | PASS |
+| Local reports | IMPLEMENTED |
+| Private repository access | DEFERRED |
 
-This repository contains the design and first restricted pilot source module, not an installed application runtime. The FHC2 skeleton, worker identity, four-file acquisition and static screening have operator-reported receipts; no live inference, content certification or service deployment is claimed.
-
+See [current implementation status](docs/IMPLEMENTATION-STATUS.md).
 
 </details>
 
