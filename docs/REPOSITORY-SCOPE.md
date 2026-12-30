@@ -12,6 +12,25 @@ Before the first clone, verify each actual remote identity, visibility, default 
 
 ---
 
+#### **`STEP 02A - REMOTE METADATA CHECKPOINT (2026-12-30)`**
+
+The 11 inventory identities, canonical HTTPS remotes and default branch refs were verified through the authorized GitHub connection. This is a remote metadata qualification, not proof of FHC2 access, credentials, actual checkout size, source-content classification or permission to clone. The disabled example inventory is unchanged. For repositories requiring authenticated access, separately qualify a restricted read-only credential before enabling them; do not reuse publishing credentials. Do not publish private repository-specific metadata without authorization.
+
+The first candidate pilot remains Mini-Kuzai. At the observed public source commit `a47bd4341fb30269848c3571822b2272b7cb7a6f`, regular tracked Python blobs were identified by Git tree metadata only:
+
+| Candidate source path | Bytes |
+| --- | ---: |
+| `mini_kuzai/phase03_conversation.py` | 1760 |
+| `mini_kuzai/phase03_segmentation.py` | 5419 |
+| `mini_kuzai/phase03_v62_trainer.py` | 82708 |
+| `mini_kuzai/tokenizer_v56.py` | 14775 |
+
+These are candidate allowlist entries, not approved content or a completed source review. No source blob, scientific data, checkpoint or BLIND path was acquired by this metadata check. The initial pilot must retrieve only explicitly approved, commit-pinned code files through a narrow read-only acquisition path; the full clone remains blocked until protected-data exclusion can be independently established. Validate size, type, provenance and content sensitivity before model ingestion. Do not run/import the source code.
+
+Next: KUZ-AUDIT-02B - verify FHC2 read-only public remote accessibility and finalize the pilot source acquisition policy. Keep all repositories disabled until their applicable source gates are passed.
+
+---
+
 #### **`DEDICATED CLONES AND SYNCHRONIZATION`**
 
 1. Resolve repository ID from the trusted inventory, never from a browser-supplied path or URL.

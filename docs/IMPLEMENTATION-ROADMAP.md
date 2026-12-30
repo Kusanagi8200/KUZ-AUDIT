@@ -12,7 +12,7 @@ Installation: NOT AUTHORIZED / NOT STARTED
 | --- | --- | --- | --- |
 | 00 | Documentation baseline | Repository architecture, scope and security rules committed; operator-controlled inference design revised 2026-12-30 | PASS |
 | 01 | Read-only FHC2 technical preflight | Host and dependencies, Apache configuration, Python SQLite, storage, Git reference, model discovery and observed service-state preservation | PASS - OPERATOR REPORTED |
-| 02 | Freeze operational inventory and source policy | Verified canonical remotes/branches, disk estimates, private access, explicit file allowlists, BLIND acquisition exclusion | PENDING |
+| 02 | Freeze operational inventory and source policy | Verified canonical remotes/branches, disk estimates, private access, explicit file allowlists, BLIND acquisition exclusion | IN PROGRESS - 02A REMOTE METADATA PASS / 02B NEXT |
 | 03 | Isolated local skeleton and sync worker | Approved installation, dedicated identities/paths, backup verified, source-only credentials, clone/update/ref validation, dirty/divergent refusal | PENDING |
 | 04 | UI and durable job queue | Authenticated bounded operations, asynchronous status/download, cancellation, negative access tests; mocked backend | PENDING |
 | 05 | Static audit and report contract | Deterministic fixtures, missing/partial coverage represented, immutable IDs, public/private output tests | PENDING |
@@ -31,7 +31,7 @@ Gate order is deliberate: no live inference until the application-local single-a
 
 STEP 01 has been accepted from the operator's 2026-12-30 read-only terminal evidence under the simplified design: Apache configuration, PHP/Python/Git availability, Python SQLite in-memory test, storage, existing Extensa model discovery and the expected KUZ-AUDIT Git reference passed; observed service identities remained unchanged. SQLite CLI and PHP SQLite drivers were absent and are not required for this Python-owned queue. No live inference, installation or training state qualification is claimed. Raw infrastructure output remains private.
 
-The next step is KUZ-AUDIT-02-REPOSITORY-SCOPE: read-only repository metadata and source policy qualification. Verify the 11 canonical remotes/branches, private-access requirements, storage estimates and explicit file allowlists. Prioritize a small approved Mini-Kuzai code-only pilot; do not clone, fetch protected content or enable any repository before source acquisition policy is qualified.
+KUZ-AUDIT-02A remote metadata checkpoint: the 11 configured canonical remote identities and branch refs were verified via GitHub. See [repository scope](REPOSITORY-SCOPE.md) for the candidate Mini-Kuzai code-only pilot. The next step is KUZ-AUDIT-02B: confirm FHC2 public remote access without cloning, finalize the restricted pilot acquisition policy and defer unqualified repositories. Restricted credential access and source file allowlists still require qualification; no repository is enabled.
 
 Install/deploy gates require a separate explicit decision, verified timestamped backups and integrity where relevant, and host-level preflight/negative tests. No production service changes or automatic publication activation follow from this documentation commit.
 
@@ -60,7 +60,9 @@ AUTOMATIC_REPORT_PUBLICATION_ENABLED=0
 SOURCE_REPOSITORY_AUDIT_EXECUTED=0
 TRAINING_AUTHORIZED_BY_KUZ_AUDIT=0
 BLIND_ACCESS_AUTHORIZED=0
-NEXT_ACTION=KUZ-AUDIT-02-REPOSITORY-SCOPE
+REPOSITORY_METADATA_CHECK=PASS
+SOURCE_ACQUISITION_QUALIFIED=0
+NEXT_ACTION=KUZ-AUDIT-02B-SOURCE-SCOPE
 ```
 
 The flags describe the design and explicitly attested STEP 01 checkpoint, not ongoing observations of the live FHC2 system.
