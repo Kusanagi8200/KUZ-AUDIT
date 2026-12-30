@@ -24,6 +24,8 @@ Select a section to expand or collapse its contents. All sections are closed by 
 <details>
 <summary><strong><code>PROJECT STATUS</code></strong></summary>
 
+<br>
+
 | Item | State |
 | --- | --- |
 | Design baseline | DOCUMENTED |
@@ -46,6 +48,8 @@ This repository contains the design, not an installed or validated runtime. Path
 
 <details>
 <summary><strong><code>ARCHITECTURE</code></strong></summary>
+
+<br>
 
 ```text
 FHC2 / Apache + PHP operator interface
@@ -83,6 +87,8 @@ ChatGPT / GOGIT counter-review and operator decisions
 <details>
 <summary><strong><code>OPERATOR WORKFLOW</code></strong></summary>
 
+<br>
+
 1. Select an allowlisted repository in the local web application.
 2. Select AUDIT CODE. A separate SYNC ALL action synchronizes sources without inference.
 3. Check source identity, clean worktree, branch and remote synchronization; update dedicated clone using fast-forward only.
@@ -101,6 +107,8 @@ An unavailable engine, training in progress, uncertain state, failed mandatory c
 
 <details>
 <summary><strong><code>AUDIT SCOPE</code></strong></summary>
+
+<br>
 
 The initial inventory is derived from THE KUZ NETWORK project navigation. Scope is an explicit allowlist, not all repositories belonging to the account.
 
@@ -128,6 +136,8 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 <details>
 <summary><strong><code>TECHNICAL DOCUMENTATION</code></strong></summary>
 
+<br>
+
 | Document | Purpose |
 | --- | --- |
 | [Architecture](docs/ARCHITECTURE.md) | Components, interface, data flow, state and storage |
@@ -148,6 +158,8 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 <details>
 <summary><strong><code>OPERATING CONSTRAINTS</code></strong></summary>
 
+<br>
+
 - Manual on-demand inference only; no scheduled audit.
 - No changes to audited source repositories or production checkouts.
 - Detailed audit reports are private; only independently validated public projections can be published here.
@@ -163,6 +175,8 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 
 <details>
 <summary><strong><code>THE KUZ NETWORK</code></strong></summary>
+
+<br>
 
 https://kuzai.org
 
