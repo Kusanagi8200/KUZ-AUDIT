@@ -171,19 +171,6 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 
 </details>
 
----
-
-<details>
-<summary><strong><code>THE KUZ NETWORK</code></strong></summary>
-
-<br>
-
-https://kuzai.org
-
-https://github.com/Kusanagi8200
-
-
-</details>
 
 ---
 
