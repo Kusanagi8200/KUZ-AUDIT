@@ -22,7 +22,8 @@ Required structured fields:
 - counts per severity, validation category and public classification; explicit unknown/null when not measurable.
 - findings with immutable IDs and normalized fingerprints; validation status and evidence provenance; comparison ID and compatibility status when applicable.
 - inference/CPU/runtime metrics where observed, including wall time and backend token metrics when provided. No guessed metrics.
-- defense flags from actual proof: SOURCE_REMOTE_WRITE=0, TRAINING_STARTED=0, BLIND_ACCESS=0, ENGINE_RESTARTED=0 only if verified; otherwise report unknown and block qualification as appropriate.
+- operator availability confirmation, configured local API/model verification and application-local single-audit admission status (when verified). These do not attest global GPU availability or other projects' training state.
+- defense flags from actual proof: SOURCE_REMOTE_WRITE=0, TRAINING_STARTED_BY_KUZ_AUDIT=0, BLIND_ACCESS=0, ENGINE_RESTARTED_BY_KUZ_AUDIT=0 only if verified for the audit's own actions; otherwise report unknown and block qualification as appropriate. Do not imply global training or service state from these flags.
 
 For every analyzed eligible file, record successful/partial/failed state. Define denominators; eligible=analyzed+not fully analyzed (including failed/unfinished), with categories disjoint and reconciled. A low finding count does not establish quality. For public reporting, omit unapproved names/paths/counts rather than guessing.
 

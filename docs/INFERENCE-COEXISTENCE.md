@@ -1,72 +1,66 @@
-# KUZ-AUDIT - INFERENCE AND GPU COEXISTENCE
+# KUZ-AUDIT - LOCAL INFERENCE AND OPERATOR CONTROL
 
-Status: PROPOSED / NOT QUALIFIED ON FHC2
+Status: PROPOSED / LIVE INFERENCE NOT QUALIFIED ON FHC2
+Decision: 2026-12-30 - standalone manual audit client
 
 ---
 
-#### **`DOCUMENTED EXISTING REFERENCE`**
+#### **`INFERENCE BOUNDARY`**
 
-| Item | Reference (not a live measurement) |
+KUZ-AUDIT is an independent on-demand code-audit application, not a GPU manager or training controller. It consumes the existing local KUZ-TENSA / Extensa service and does not load a second model, allocate GPU memory directly, integrate with KUZAI-TRAIN runtime controls or read training telemetry. The operator explicitly retired the initial cross-project GPU-arbitration design.
+
+| Item | Reference |
 | --- | --- |
-| Host | FHC2, Ubuntu 24.04.4 LTS |
-| GPU | NVIDIA RTX 5060 Laptop GPU, documented 8151 MiB |
-| Host RAM | 32 GB |
+| Host | FHC2 |
 | Engine | KUZ-TENSA / Extensa |
-| Model | Qwen4-35B-A3B-NVFP4, DFlash2, INT8 KV |
+| Model | Qwen4-35B-A3B-NVFP4, DFlash2, INT8 KV (documented profile) |
 | Local API | http://127.0.0.1:8087 |
-| Production context | 16384 tokens |
-| Experimental context | 131072 tokens, not enabled by KUZ-AUDIT |
+| Model discovery | STEP 01 operator-reported PASS for qwen4-35b-a3b |
+| Production context | 16384 tokens (documented, not requalified by STEP 01) |
+| Live audit inference | NOT RUN |
 
-Source: [Mini-Kuzai inference architecture](https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/INFERENCE-ARCHITECTURE.md), [KUZ-TENSA](https://github.com/Kusanagi8200/KUZ-TENSA). Runtime facts and API capabilities must be independently verified at deployment. The model is external assistance to Mini-Kuzai, not its scientific model.
+Model discovery is not inference performance, free GPU capacity or a proof of absence of concurrent workloads. A loaded model can occupy most VRAM even when it is available for requests.
 
 ---
 
-#### **`AVAILABILITY POLICY`**
+#### **`MANUAL AVAILABILITY POLICY`**
 
-| Observed state | Permitted action |
+The authenticated administrator initiates every audit from the local PHP interface and confirms the existing service and resources are available for analysis, coordinating training and other workloads independently. No scheduled audit, automatic delayed start, automatic external service action or global reservation is implemented or required.
+
+| Condition | KUZ-AUDIT action |
 | --- | --- |
-| Extensa identity/health verified, training idle, reservation acquired | Bounded inference audit |
-| Mini-Kuzai training active or starting | Block inference audit |
-| Shared reservation unavailable | Block inference audit |
-| Extensa stopped, health/identity unknown | Block inference audit |
-| Another audit in progress | Block inference audit |
-| Unknown training, lease or GPU state | Block inference audit |
+| Administrator confirms availability; configured API/model verified; no other active KUZ-AUDIT audit | Admit one bounded manual audit |
+| Missing operator confirmation | Reject |
+| Another KUZ-AUDIT audit active | Reject concurrent submission |
+| API unavailable, incorrect model or capability mismatch | Block inference |
+| Request fails, cancellation or completion uncertain | Stop submissions; retain evidence and require reconciliation before a fresh manual audit |
 
-Manual repository synchronization and CPU inventory can be independent of inference when safe and explicitly requested. The user must initiate the audit; no scheduled jobs or automatic start when Extensa later becomes available. Do not restart the engine, alter its model/context configuration or provide fallback inference.
+The application does not assert global training state or GPU exclusivity. The single-audit guard prevents its own concurrent jobs only.
 
 ---
 
-#### **`SHARED COOPERATIVE RESERVATION`**
+#### **`APPLICATION-LOCAL SINGLE-AUDIT GUARD`**
 
-A check of process names, VRAM or HTTP health alone is not sufficient; it leaves a race between audit start and training start. A common arbitration interface must be designed and qualified with the actual training launcher/control path and any conflicting inference consumers. The authoritative reservation and authoritative training status must be checked atomically or within the same critical section, before any GPU work. Every authorized training start path must participate. If any training path bypasses this interface or status is unknown, disable KUZ-AUDIT live inference.
+Atomically admit one active audit in the application's own queue/worker state, including simultaneous PHP submissions and restart recovery. Do not silently schedule a second audit to run later. Keep the claim until the job is completed, or an interruption is reconciled and outstanding inference is known complete or otherwise safely handled. A client timeout is not proof that the server stopped generating.
 
-Proposed semantics:
-1. AUDIT requests a bounded, single-job reservation.
-2. Arbiter checks no training/starting lease, engine identity/health and policy, then grants a lease with owner and job ID.
-3. TRAINING must request an exclusive incompatible reservation before starting training. It has priority for future reservations and must wait for safe audit release; no forced GPU preemption or automatic killing.
-4. Audit rechecks reservation ownership and engine identity immediately before each request and at safe chunk boundaries. It stops submitting new work if the reservation is lost or training is pending under the agreed handoff policy.
-5. Cancellation/release occurs only after outstanding inference is known complete or safely handled. A client timeout is not proof server GPU work has stopped.
-6. Stale leases or worker crashes require authoritative reconciliation and fail closed. No inferred success from a removed lock file.
-
-The concrete lock/lease storage, ownership, timeout, heartbeat and recovery mechanism are not yet selected. It must be shared, atomic and proven across the actual KUZAI-TRAIN and KUZ-TENSA control paths. Never alter those production services during the design stage.
+If the worker cannot prove its own claim or reconcile an ambiguous outstanding request, fail closed for subsequent KUZ-AUDIT inference. Operator intervention does not grant service restart, training or deployment authorization.
 
 ---
 
 #### **`CONTEXT AND LOAD CONTROL`**
 
-Use one sequential inference stream at first; preserve existing agent/chat consumers. Derive request budgets using the actual tokenizer or conservative measured service limits. Reserve tokens for fixed instructions, source snippets, related symbols, structured output and safety margin within the verified context. Do not activate 128K, change KV settings, start another model or silently truncate evidence. Adaptive chunk sizes, bounded retries, timeouts and cancellation must be tested. Track input/output token counts and timing when the backend exposes them; unknown metrics remain null.
+Use one sequential inference stream at first and respect the verified API/model and context limits. Reserve tokens for fixed instructions, source snippets, related symbols, structured output and safety margin. Do not activate 128K, change KV settings, start another model, use a fallback or silently truncate evidence. Test bounded chunk sizes, response validation, timeouts and cancellation. Report only observed token counts and timing.
 
-Benchmarks of previous Extensa throughput are not guarantees of audit quality, latency or concurrent workload capacity. Qualify request success, JSON output, VRAM/RAM, contention, latency and shutdown behavior on representative authorized code.
+Prior benchmark results do not guarantee audit quality or capacity. An explicitly authorized bounded inference qualification is still required.
 
 ---
 
 #### **`ACCEPTANCE BEFORE LIVE INFERENCE`**
 
-- Simulated lease contention and unknown state: all unsafe grants rejected.
-- Training-start versus audit-start race: exactly one incompatible reservation succeeds.
-- Expired lease, worker crash, lost reservation, API timeout and cancellation: no false release or hidden restart.
-- No training run is required for initial tests; use synthetic ownership signals and controlled local mocks.
-- Before any live integration, verify the actual service and training authorization path, preserve PIDs/configuration, run an explicitly authorized bounded inference qualification and prove no training or BLIND access.
+- Missing confirmation, duplicate/simultaneous audit submissions, wrong model and unavailable API are rejected.
+- Worker crash, cancellation or timeout cannot create a second active audit or silently restart the previous one.
+- API/model identity and context capability are verified; structured responses, limits and failure handling are tested with mocks before live requests.
+- A separately authorized live qualification preserves existing services, starts no training, accesses no protected data and uses approved non-sensitive code or fixtures.
 
 ---
 

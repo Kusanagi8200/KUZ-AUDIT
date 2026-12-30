@@ -1,8 +1,10 @@
 # KUZ-AUDIT - PROJECT WORKING RULES
 
-Status: DESIGN BASELINE
+Status: DESIGN BASELINE / STEP 01 TECHNICAL PREFLIGHT PASSED / STEP 02 NEXT
 
-- Read README.md and docs/SECURITY-POLICY.md, docs/INFERENCE-COEXISTENCE.md and docs/GOGIT-WORKFLOW.md before changing project behavior.
+- At every project resumption read README.md, docs/IMPLEMENTATION-ROADMAP.md, relevant technical documentation and the latest verified GitHub evidence before proposing the next step. Do not invent live host state from documentation.
+- Read docs/SECURITY-POLICY.md, docs/INFERENCE-COEXISTENCE.md and docs/GOGIT-WORKFLOW.md before changing project behavior.
+- Audits are initiated manually by the authenticated administrator, who confirms availability of Extensa and coordinates other workloads. Qualify API/model identity and an application-local single-audit guard. No shared GPU reservation, KUZAI-TRAIN runtime integration or training telemetry access is required.
 - Do not install on FHC2, execute live inference, start or stop services, activate a publication worker, or run training without the specific operator authorization and appropriate gate.
 - Use explicit host/target, read-only preflight, timestamped verified backups before changes, SHA-256 when applicable, fail closed, and verify Git diff/status and remote results.
 - Source repository remotes are read-only. The sole report publication remote is Kusanagi8200/KUZ-AUDIT. Do not write to audited repositories or expose any private artifacts.

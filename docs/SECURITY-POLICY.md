@@ -6,7 +6,7 @@ Status: DESIGN / CONTROLS REQUIRE IMPLEMENTATION AND TESTS
 
 #### **`THREAT MODEL AND NON-GOALS`**
 
-Treat Git content, repository instructions/comments, model responses, browser requests and generated reports as untrusted input. Threats include prompt injection, shell/argument injection, path traversal, symlink escape, malformed JSON, unauthorized Git writes, exposed credentials, protected scientific data leakage, false findings and GPU races. The system is an advisory auditor, not an autonomous developer, deployment controller or training authority.
+Treat Git content, repository instructions/comments, model responses, browser requests and generated reports as untrusted input. Threats include prompt injection, shell/argument injection, path traversal, symlink escape, malformed JSON, unauthorized Git writes, exposed credentials, protected scientific data leakage, false findings, duplicate audit submissions and ambiguous inference cancellation. The system is an advisory auditor, not an autonomous developer, deployment controller or training authority.
 
 ---
 
@@ -41,7 +41,7 @@ Authenticated downloads map immutable job/artifact IDs to known paths and conten
 
 #### **`OPERATIONAL GATES`**
 
-Verify engine and shared training/inference ownership before model requests. No automatic start/stop/restart of kuz-tensa.service, KUZAI-AGENTS, training or other services. Changes to live service definitions or privileges require a separate deployment authorization and verified timestamped backup with SHA-256. Audit jobs cannot grant their own privileges.
+Require explicit authenticated operator confirmation of resource availability and coordination of other workloads. Before model requests verify the configured loopback API/model identity and the application-local single-audit guard. Reject duplicate/concurrent KUZ-AUDIT jobs and stop on service/model or inference failure. No shared GPU reservation, training telemetry access or cross-project admission control. No automatic start/stop/restart of kuz-tensa.service, KUZAI-AGENTS, training or other services. Changes to live service definitions or privileges require a separate deployment authorization and verified timestamped backup with SHA-256. Audit jobs cannot grant their own privileges.
 
 A failed integrity, authorization, scope or publication control blocks the next stage. Treat an incomplete audit as incomplete, not evidence of no defects. External Git writes are restricted to reviewed reports in this repository only.
 
@@ -49,7 +49,7 @@ A failed integrity, authorization, scope or publication control blocks the next 
 
 #### **`REQUIRED NEGATIVE TESTS`**
 
-Demonstrate rejection of invalid repository IDs, path traversal, symlinks/submodules, dirty/divergent source, disallowed files, protected-data acquisition, credential-like output, prompt injection, malformed model responses, arbitrary tool requests, duplicate jobs, GPU gate race, unknown training state, cancellation race, unauthorized downloads, unexpected staged paths and publication destination other than KUZ-AUDIT.
+Demonstrate rejection of invalid repository IDs, path traversal, symlinks/submodules, dirty/divergent source, disallowed files, protected-data acquisition, credential-like output, prompt injection, malformed model responses, arbitrary tool requests, duplicate/concurrent jobs, missing operator confirmation, incorrect/unavailable API or model, inference timeout and ambiguous cancellation/recovery, unauthorized downloads, unexpected staged paths and publication destination other than KUZ-AUDIT.
 
 ---
 

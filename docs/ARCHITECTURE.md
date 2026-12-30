@@ -2,7 +2,7 @@
 
 Status: PROPOSED / DESIGN ONLY
 Target: FHC2
-Baseline: 0.1 (2026-12-30)
+Baseline: 0.2 (2026-12-30) - operator-controlled inference
 
 ---
 
@@ -16,7 +16,7 @@ The UI and worker communicate through bounded application state. The model recei
 Operator -> authenticated PHP UI -> local bounded queue
                                   -> read-only report download
                                   -> job status and progress
-Worker -> source sync helper -> dedicated clones -> pinned source manifest
+Worker -> single-audit guard -> source sync helper -> dedicated clones -> pinned source manifest
        -> deterministic analyzer -> bounded model client -> Extensa
        -> finding validator -> private artifact store
        -> public projection validator -> separate publisher -> KUZ-AUDIT
@@ -32,10 +32,10 @@ Worker -> source sync helper -> dedicated clones -> pinned source manifest
 | Queue | Durable job state and progress, idempotency, claims and cancellation requests | Fixed operation and repository IDs |
 | Sync helper | Clone/fetch verified source remotes and fast-forward dedicated clones | Read-only remote access, bounded local clone writes |
 | Audit worker | Generate manifests, static findings, structured inference and reports | Read eligible snapshot, write private job state |
-| GPU arbiter adapter | Obtain/release verified shared reservation | No ability to start or stop engine/training |
+| Inference client | Verify the configured local API/model and issue sequential bounded requests after operator confirmation and single-audit admission | No GPU reservation or control of external workloads |
 | Report validator | Validate schema, provenance, evidence, scope and output separation | Private report store; produce candidate public projection |
 | Publisher | Validate the projection again and commit/push only to KUZ-AUDIT | Separate scoped Git write credential |
-| Observer | Read bounded job state and operational telemetry | No write to training or agent state |
+| Observer | Read bounded KUZ-AUDIT job and response telemetry | No training telemetry access or write to other project state |
 
 PHP does not invoke arbitrary subprocesses. Use a fixed, authenticated local service interface or Unix socket with a strictly defined request schema. The concrete transport is frozen during implementation. SQLite is the worker-controlled state store, not an externally writable command interface. A worker API mediates UI status reads and authorized downloads.
 
@@ -73,8 +73,8 @@ Local-only management UI with the established KUZAI-MONITOR visual language. The
 
 Actions:
 - SYNC ALL / SYNC REPO: manual clone or fast-forward update; CPU/network only.
-- AUDIT CODE: fresh source synchronization followed by an evidence-based audit if all gates pass.
-- AUDIT LOCAL: proposed option to generate private-only output; publication is never implicit for this operation.
+- AUDIT CODE: operator confirms availability of the existing inference service and coordination of other workloads; fresh source synchronization followed by an evidence-based audit if all application gates pass. Reject an already active KUZ-AUDIT audit.
+- AUDIT LOCAL: same manual availability confirmation and single-audit checks, with private-only output; publication is never implicit for this operation.
 - CANCEL: cooperative safe cancellation of a queued or active job, not a service kill.
 - DOWNLOAD TXT / MD / JSON: immutable report identifier through authenticated download, never arbitrary filesystem path.
 - HISTORY: inspect previous results for the same repository and source commit.
@@ -89,7 +89,7 @@ Proposed state machine:
 
 ```text
 REQUESTED -> PREFLIGHT -> SYNCING -> PINNED -> STATIC_ANALYSIS
-          -> GPU_GATE -> INFERENCE -> VALIDATING -> REPORT_READY
+          -> INFERENCE_API_CHECK -> INFERENCE -> VALIDATING -> REPORT_READY
           -> PUBLICATION_GATE -> PUBLISHING -> VERIFIED -> COMPLETE
 
 Any stage -> BLOCKED / FAILED / CANCELLED (with reason)
@@ -97,7 +97,7 @@ REPORT_READY -> COMPLETE_LOCAL (local-only or publication not authorized)
 REPORT_READY -> PUBLICATION_BLOCKED (private report retained)
 ```
 
-Every transition records job ID, UTC timestamp, stage result and bounded reason code. Only one inference audit at a time; synchronize with per-repository and publisher locks as needed. A training lock is a BLOCKED result, not a request to begin automatically later. Require an explicit retrigger/resume. Preserve partial evidence and actual coverage. A failed stage cannot be marked complete.
+Every transition records job ID, UTC timestamp, stage result and bounded reason code. Atomically claim at most one active audit within KUZ-AUDIT and reject simultaneous audit requests; use per-repository and publisher synchronization as needed. This is an application scope guard, not a cross-project GPU reservation. An API/model failure, timeout, cancellation or uncertain outstanding inference blocks further requests and requires safe reconciliation before the next manual audit. No automatic retrigger when the service recovers. Preserve partial evidence and actual coverage. A failed stage cannot be marked complete.
 
 Proposed SQLite tables: repositories, jobs, stage_events, source_manifests, findings, report_artifacts, publication_receipts, cache_index (versioned schema). Store bounded telemetry, normalized finding IDs and artifact hashes; sensitive evidence stays inside restricted private artifacts. WAL mode and backup/restore procedures require qualification. No raw prompts, responses or secrets in public logs.
 
@@ -105,7 +105,7 @@ Proposed SQLite tables: repositories, jobs, stage_events, source_manifests, find
 
 #### **`INFERENCE INTEGRATION`**
 
-Use the existing application-compatible local Extensa API. The documented production reference is http://127.0.0.1:8087 with a 16,384-token context; actual endpoint identity, model ID, capabilities and live context must be checked on FHC2 before integration. No fallback or automatic context change. Use sequential bounded requests and inspect model output as untrusted data. See [inference coexistence](INFERENCE-COEXISTENCE.md) and [audit methodology](AUDIT-METHODOLOGY.md).
+Use the existing application-compatible local Extensa API. The documented production reference is http://127.0.0.1:8087 with a 16,384-token context; the STEP 01 operator preflight confirmed model discovery, not live inference or context capacity. Verify actual capabilities and live context before integration. The authenticated administrator decides whether resources and the service are available and coordinates other workloads. KUZ-AUDIT has no runtime integration with KUZAI-TRAIN, does not inspect training telemetry and does not allocate or reserve GPU memory. No fallback or automatic context change. Use sequential bounded requests and inspect model output as untrusted data. See [inference and operator control](INFERENCE-COEXISTENCE.md) and [audit methodology](AUDIT-METHODOLOGY.md).
 
 ---
 
@@ -113,7 +113,7 @@ Use the existing application-compatible local Extensa API. The documented produc
 
 Detailed TXT, Markdown and JSON reports are private artifacts. The public projection contains only authorized/redacted content with provenance and limitations. The central Git repository receives immutable historical reports, latest pointers and publication receipts under reports/<repository>/.
 
-Provide per-job counters for file coverage, elapsed time, processed chunks, prompt/output tokens when reported by the backend, stage states, failure reasons and inference reservation state. Integration with KUZAI-MONITOR/KUZAI-AGENTS telemetry is optional and separately qualified; never claim it is deployed. Use the existing KUZ-TENSA API rather than loading an additional model.
+Provide per-job counters for file coverage, elapsed time, processed chunks, prompt/output tokens when reported by the backend, stage states, failure reasons and application-local single-audit guard state. Integration with KUZAI-MONITOR/KUZAI-AGENTS telemetry is optional and separately qualified; never claim it is deployed. Use the existing KUZ-TENSA API rather than loading an additional model.
 
 ---
 

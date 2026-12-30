@@ -32,9 +32,11 @@ Select a section to expand or collapse its contents. All sections are closed by 
 | GitHub repository | INITIALIZED |
 | Software implementation | NOT STARTED |
 | FHC2 installation | NOT STARTED |
+| FHC2 technical preflight (01) | PASS - operator-reported, 2026-12-30 |
+| Repository/source qualification (02) | NEXT - READ-ONLY |
 | Runtime activation | DISABLED |
 | Live inference qualification | NOT RUN |
-| GPU coexistence qualification | NOT RUN |
+| Single-audit application guard | NOT IMPLEMENTED |
 | Report publication automation | NOT IMPLEMENTED |
 | Mini-Kuzai training | NOT AUTHORIZED BY THIS PROJECT |
 | BLIND access | PROHIBITED |
@@ -64,7 +66,7 @@ Restricted Python audit worker
     |-- isolated read-only Git source clones
     |-- commit-pinned eligible source manifest
     |-- static analysis / dependency inventory
-    |-- shared GPU arbitration with KUZAI-TRAIN
+    |-- single-audit guard and operator-authorized execution
     +-- local Extensa / Qwen4 inference
     |
     v
@@ -90,15 +92,15 @@ ChatGPT / GOGIT counter-review and operator decisions
 <br>
 
 1. Select an allowlisted repository in the local web application.
-2. Select AUDIT CODE. A separate SYNC ALL action synchronizes sources without inference.
+2. Select AUDIT CODE and confirm the existing Extensa service and resources are available for the audit. The administrator coordinates other workloads. A separate SYNC ALL action synchronizes sources without inference.
 3. Check source identity, clean worktree, branch and remote synchronization; update dedicated clone using fast-forward only.
 4. Pin the source commit, construct the eligible file manifest, and run bounded static checks.
-5. Acquire the shared inference reservation and verify Extensa availability and that training is inactive.
+5. Reject concurrent KUZ-AUDIT jobs and verify the configured local Extensa API and expected model identity before inference.
 6. Run structured local inference, validate findings and produce the report.
 7. Make reports downloadable locally; publish only the validated public-safe projection in this repository when publication is authorized.
 8. Verify the GitHub receipt. ChatGPT can use the operator command `GOGIT AUDIT <repository>` to read the published result.
 
-An unavailable engine, training in progress, uncertain state, failed mandatory check or unsafe public report must stop the corresponding transition. No automated source correction, deployment or training is permitted.
+An unavailable or wrong model, conflicting KUZ-AUDIT job, inference error, failed mandatory check or unsafe public report stops the corresponding transition. The authenticated administrator is responsible for coordinating other GPU workloads; KUZ-AUDIT has no runtime dependency on KUZAI-TRAIN, training telemetry or a cross-project GPU reservation. No automated source correction, deployment or training is permitted.
 
 
 </details>
@@ -142,7 +144,7 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 | --- | --- |
 | [Architecture](docs/ARCHITECTURE.md) | Components, interface, data flow, state and storage |
 | [Security policy](docs/SECURITY-POLICY.md) | Isolation, permissions, source and public-output boundaries |
-| [Inference and GPU arbitration](docs/INFERENCE-COEXISTENCE.md) | Shared reservation and fail-closed coexistence |
+| [Inference and operator control](docs/INFERENCE-COEXISTENCE.md) | Manual availability decision, local API/model checks and single-audit guard |
 | [Audit methodology](docs/AUDIT-METHODOLOGY.md) | Static checks, model context, evidence, benchmark |
 | [GOGIT workflow](docs/GOGIT-WORKFLOW.md) | Central publication, Git transaction and counter-review |
 | [Report contract](docs/REPORT-CONTRACT.md) | Report format, provenance, coverage and comparison |
@@ -160,7 +162,8 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 
 <br>
 
-- Manual on-demand inference only; no scheduled audit.
+- Manual on-demand inference only; no scheduled audit, at most one KUZ-AUDIT job at a time.
+- The administrator confirms resource availability. KUZ-AUDIT does not inspect training metrics, allocate GPU memory or manage other projects. KUZAI-TRAIN is only an optional source-code audit target, not a runtime dependency.
 - No changes to audited source repositories or production checkouts.
 - Detailed audit reports are private; only independently validated public projections can be published here.
 - No arbitrary command execution by Qwen, no credentials in prompts, no raw protected data.
