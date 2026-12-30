@@ -1,14 +1,10 @@
-# KUZ-AUDIT
+#### **`KUZ-AUDIT`**
 
-![STATUS](https://img.shields.io/badge/STATUS-DESIGN%20ONLY-white?style=flat-square&labelColor=000000&color=ffffff) ![LINUX](https://img.shields.io/badge/LINUX-FHC2-white?style=flat-square&labelColor=000000&color=ffffff) ![PHP](https://img.shields.io/badge/FRONTEND-PHP-white?style=flat-square&labelColor=000000&color=ffffff) ![PYTHON](https://img.shields.io/badge/ENGINE-PYTHON-white?style=flat-square&labelColor=000000&color=ffffff) ![LOCAL_AI](https://img.shields.io/badge/LOCAL%20AI-QWEN4-white?style=flat-square&labelColor=000000&color=ffffff)
-
-**LOCAL AI CODE AUDIT AND VERSIONED TECHNICAL REVIEW PLATFORM**
-
-THE KUZ NETWORK | BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
+[![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZ-AUDIT)&#8202;![KUZ-AUDIT](https://img.shields.io/badge/KUZ--AUDIT-FFFFFF?style=flat-square)&#8202;![PHP](https://img.shields.io/badge/PHP-555555?style=flat-square)&#8202;![PYTHON](https://img.shields.io/badge/PYTHON-555555?style=flat-square)&#8202;![SQLITE](https://img.shields.io/badge/SQLITE-555555?style=flat-square)&#8202;![EXTENSA](https://img.shields.io/badge/EXTENSA-555555?style=flat-square)&#8202;![QWEN4-35B-A3B](https://img.shields.io/badge/QWEN4--35B--A3B-555555?style=flat-square)&#8202;![GOGIT](https://img.shields.io/badge/GOGIT-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-DESIGN%20ONLY-FFFFFF?style=flat-square)
 
 ---
 
-#### **`PROJECT OVERVIEW`**
+#### **`LOCAL AI CODE AUDIT AND VERSIONED TECHNICAL REVIEW PLATFORM`**
 
 KUZ-AUDIT is a proposed self-hosted application for on-demand repository audits across THE KUZ NETWORK. It combines deterministic source analysis and local Qwen4 inference through KUZ-TENSA / Extensa, with an Apache / PHP interface, a bounded Python worker, local SQLite state and versioned public-safe reports.
 
@@ -16,7 +12,17 @@ It is a separate project. Audited repositories are never modified or used as pub
 
 No third-party inference service or additional AI subscription is required by the design.
 
+
+**BUILD LOCAL. KEEP CONTROL. OWN THE STACK.**
+
 ---
+
+#### **`TABLE OF CONTENTS`**
+
+Select a section to expand or collapse its contents. All sections are closed by default.
+
+<details>
+<summary><strong><code>PROJECT STATUS</code></strong></summary>
 
 #### **`PROJECT STATUS`**
 
@@ -35,7 +41,13 @@ No third-party inference service or additional AI subscription is required by th
 
 This repository contains the design, not an installed or validated runtime. Paths, services and interfaces described here are proposed unless explicitly identified as existing documented references.
 
+
+</details>
+
 ---
+
+<details>
+<summary><strong><code>ARCHITECTURE</code></strong></summary>
 
 #### **`ARCHITECTURE`**
 
@@ -67,7 +79,13 @@ Restricted GOGIT publisher -> KUZ-AUDIT GitHub only
 ChatGPT / GOGIT counter-review and operator decisions
 ```
 
+
+</details>
+
 ---
+
+<details>
+<summary><strong><code>OPERATOR WORKFLOW</code></strong></summary>
 
 #### **`OPERATOR WORKFLOW`**
 
@@ -82,11 +100,17 @@ ChatGPT / GOGIT counter-review and operator decisions
 
 An unavailable engine, training in progress, uncertain state, failed mandatory check or unsafe public report must stop the corresponding transition. No automated source correction, deployment or training is permitted.
 
+
+</details>
+
 ---
+
+<details>
+<summary><strong><code>AUDIT SCOPE</code></strong></summary>
 
 #### **`AUDIT SCOPE`**
 
-The initial inventory is derived from the THE KUZ NETWORK project navigation. Scope is an explicit allowlist, not all repositories belonging to the account.
+The initial inventory is derived from THE KUZ NETWORK project navigation. Scope is an explicit allowlist, not all repositories belonging to the account.
 
 | Repository | Main review domain |
 | --- | --- |
@@ -104,7 +128,13 @@ The initial inventory is derived from the THE KUZ NETWORK project navigation. Sc
 
 See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inventory](config/repositories.example.json).
 
+
+</details>
+
 ---
+
+<details>
+<summary><strong><code>TECHNICAL DOCUMENTATION</code></strong></summary>
 
 #### **`TECHNICAL DOCUMENTATION`**
 
@@ -120,7 +150,13 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 | [Implementation roadmap](docs/IMPLEMENTATION-ROADMAP.md) | Ordered gates and acceptance criteria |
 | [Report archive](reports/README.md) | Central audit history and latest pointers |
 
+
+</details>
+
 ---
+
+<details>
+<summary><strong><code>OPERATING CONSTRAINTS</code></strong></summary>
 
 #### **`OPERATING CONSTRAINTS`**
 
@@ -132,7 +168,13 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 - No engine or service restart, production deployment or automatic backend fallback.
 - No installation on FHC2 until separately authorized and preflight-verified.
 
+
+</details>
+
 ---
+
+<details>
+<summary><strong><code>THE KUZ NETWORK</code></strong></summary>
 
 #### **`THE KUZ NETWORK`**
 
@@ -140,6 +182,9 @@ https://kuzai.org
 
 https://github.com/Kusanagi8200
 
+
+</details>
+
 ---
 
-KUZNETWORK KUSANAGI 2026
+#### **`KUZNETWORK KUSANAGI 2026`**
