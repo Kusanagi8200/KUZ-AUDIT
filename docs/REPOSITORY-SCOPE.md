@@ -1,0 +1,53 @@
+# KUZ-AUDIT - REPOSITORY SCOPE
+
+Status: DESIGN BASELINE / NO ACTIVE CLONES
+
+---
+
+#### **`INITIAL INVENTORY`**
+
+The 11 repository names in [the example inventory](../config/repositories.example.json) reflect the THE KUZ NETWORK public project navigation inspected on 2026-12-30. An account-wide repository enumeration is not the scope. New repositories require an explicit reviewed configuration change. KUZ-AUDIT itself is the publisher destination and is not included in the initial source inventory; a future self-audit must exclude generated reports and use its own authorized source policy.
+
+Before the first clone, verify each actual remote identity, visibility, default branch, allowed Git transport, access method, available disk space and source scope. Resolve and pin the branch in a reviewed operational manifest. Private repositories are read-only and local-only by default for detailed findings; publishing even metadata must be explicitly permitted.
+
+---
+
+#### **`DEDICATED CLONES AND SYNCHRONIZATION`**
+
+1. Resolve repository ID from the trusted inventory, never from a browser-supplied path or URL.
+2. Use a dedicated checkout under the verified audit repository root; no production worktrees, external backup disks or scientific runtime data.
+3. Clone only the approved remote with read-only credentials where necessary, no submodule recursion or automatic Git LFS payload download.
+4. Before update, verify exact remote identity, expected branch, clean/staged/untracked state and no in-progress operation. Verify local path containment and ownership.
+5. Fetch the intended branch; reject divergence, unexpected remote/branch, history rewind or local-only commits. Fast-forward only (equivalent to `git pull --ff-only` under the verified configuration).
+6. Confirm HEAD equals the fetched expected remote commit and record observation time; recheck remote ref before pinning. If it advanced, bounded re-sync or stop rather than mix states.
+7. Record commit SHA, tree SHA, branch, remote identity and local manifest SHA-256. Audit that exact commit, not a live mutable checkout.
+
+Do not force-pull, reset, clean, fetch arbitrary remotes, write audited refs remotely or recover a divergent clone automatically. Source remote credentials must be incapable of publishing. No audited repository receives reports or modifications.
+
+---
+
+#### **`FILE SCOPE POLICY`**
+
+Start with deny-all. Before sending source to Qwen, qualify a per-repository file allowlist based on allowed paths and file types. A repository-wide clone is not permission for the auditor to read all content. Use Git tree/blob metadata to identify eligible tracked regular text files by commit, then validate real containment/type, size, sensitivity and scope before materializing them. Reject symlinks, submodules, binaries, generated artifacts, private configuration, credential files, caches, large data and any path that cannot be confidently classified. Do not follow links or import/execute source.
+
+Mini-Kuzai is a particularly strict boundary:
+- No BLIND dataset access, including examples, identifiers/content, derived artifacts or outputs.
+- No raw datasets (TRAIN, VALIDATION or BLIND), model weights, checkpoints, optimizer state or training outputs in the audit.
+- No traversal of scientific data directories or ingestion of reports with protected samples.
+- Review code/documentation files only under explicit file-level authorization. Tests with embedded protected material are denied.
+- Before any sync or clone, verify the remote does not itself contain restricted BLIND material that would be acquired. If it does or this cannot be established by approved metadata/provenance, do not clone; use a trusted exporter of a sanitized approved source subset instead.
+- No scientific execution or V87 start. A code audit does not confer scientific authorization.
+
+The same principles apply to any other sensitive repository. Content classification, secret detection and output validation are independent controls; an extension alone is insufficient. Report excluded counts and reason categories without exposing protected identities.
+
+---
+
+#### **`SCOPE ACCEPTANCE`**
+
+A source policy change is a distinct reviewed transition. Audit coverage is measured only against the eligible manifest; exclusions, unsupported file types, skipped files and incomplete work are explicit. No claim of whole-repository coverage when the approved scope is limited.
+
+Reference inventory: https://github.com/Kusanagi8200
+
+---
+
+KUZNETWORK KUSANAGI 2026

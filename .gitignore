@@ -1,0 +1,23 @@
+# Local runtime and private artefacts (never a substitute for publication validation)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.venv/
+__pycache__/
+*.pyc
+/runtime/
+/repositories/
+/snapshots/
+/jobs/
+/cache/
+/private/
+/reports/private/
+/reports/public-ready/
+/config/local.*
+/dist/

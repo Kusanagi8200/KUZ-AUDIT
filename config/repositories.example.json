@@ -1,0 +1,106 @@
+{
+  "schema_version": "0.1",
+  "status": "DESIGN_ONLY",
+  "runtime_enabled": false,
+  "publication_repository": "Kusanagi8200/KUZ-AUDIT",
+  "publication_branch": "main",
+  "source_defaults": {
+    "enabled": false,
+    "branch": null,
+    "branch_policy": "resolve_and_review_before_first_sync",
+    "remote_access": "read_only",
+    "sync_policy": "fast_forward_only",
+    "file_policy": "deny_all_until_approved",
+    "publication_content": "validated_public_projection_only"
+  },
+  "repositories": [
+    {
+      "id": "Mini-Kuzai",
+      "repository": "Kusanagi8200/Mini-Kuzai",
+      "remote": "https://github.com/Kusanagi8200/Mini-Kuzai.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "KUZAI-AGENTS",
+      "repository": "Kusanagi8200/KUZAI-AGENTS",
+      "remote": "https://github.com/Kusanagi8200/KUZAI-AGENTS.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "KUZAI-TRAIN",
+      "repository": "Kusanagi8200/KUZAI-TRAIN",
+      "remote": "https://github.com/Kusanagi8200/KUZAI-TRAIN.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "KUZ-TENSA",
+      "repository": "Kusanagi8200/KUZ-TENSA",
+      "remote": "https://github.com/Kusanagi8200/KUZ-TENSA.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "KUZAI-CHAT",
+      "repository": "Kusanagi8200/KUZAI-CHAT",
+      "remote": "https://github.com/Kusanagi8200/KUZAI-CHAT.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "KUZAI-MONITOR",
+      "repository": "Kusanagi8200/KUZAI-MONITOR",
+      "remote": "https://github.com/Kusanagi8200/KUZAI-MONITOR.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "KUZAI.ORG-VS2",
+      "repository": "Kusanagi8200/KUZAI.ORG-VS2",
+      "remote": "https://github.com/Kusanagi8200/KUZAI.ORG-VS2.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "KUZ-DIN",
+      "repository": "Kusanagi8200/KUZ-DIN",
+      "remote": "https://github.com/Kusanagi8200/KUZ-DIN.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "Mini-Kuzai_YOUTUBE",
+      "repository": "Kusanagi8200/Mini-Kuzai_YOUTUBE",
+      "remote": "https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "KUZ-TERMUX-RESULTS",
+      "repository": "Kusanagi8200/KUZ-TERMUX-RESULTS",
+      "remote": "https://github.com/Kusanagi8200/KUZ-TERMUX-RESULTS.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    },
+    {
+      "id": "KUZCOIN",
+      "repository": "Kusanagi8200/KUZCOIN",
+      "remote": "https://github.com/Kusanagi8200/KUZCOIN.git",
+      "enabled": false,
+      "branch": null,
+      "approved_paths": []
+    }
+  ]
+}
