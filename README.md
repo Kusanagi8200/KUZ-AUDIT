@@ -30,7 +30,7 @@ Select a section to expand or collapse its contents. All sections are closed by 
 | --- | --- |
 | Design baseline | DOCUMENTED |
 | GitHub repository | INITIALIZED |
-| Software implementation | PILOT SOURCE MODULE / 15 SYNTHETIC TESTS PASS |
+| Software implementation | PILOT SOURCE MODULE / 15 FHC2 OFFLINE TESTS PASS; UI AND QUEUE IN PREPARATION |
 | FHC2 installation | ISOLATED DIRECTORIES AND WORKER IDENTITY VERIFIED; CODE NOT DEPLOYED |
 | FHC2 technical preflight (01) | PASS - operator-reported, 2026-12-30 |
 | Repository/source qualification (02) | PASS FOR PILOT DESIGN - 11/11 GitHub refs, 9/9 public FHC2 accesses, four-file allowlist approved; manual pinned acquisition and static screening passed |
@@ -57,7 +57,7 @@ This repository contains the design and first restricted pilot source module, no
 ```text
 FHC2 / Apache + PHP operator interface
     |
-    +-- repository inventory / SYNC ALL / AUDIT CODE / downloads
+    +-- repository inventory / CLONE / SYNC GITHUB / AUDIT CODE / downloads
     |
     v
 Local job queue (SQLite)
@@ -93,9 +93,9 @@ ChatGPT / GOGIT counter-review and operator decisions
 <br>
 
 1. Select an allowlisted repository in the local web application.
-2. Select AUDIT CODE and confirm the existing Extensa service and resources are available for the audit. The administrator coordinates other workloads. A separate SYNC ALL action synchronizes sources without inference.
-3. Check source identity, clean worktree, branch and remote synchronization; update dedicated clone using fast-forward only.
-4. Pin the source commit, construct the eligible file manifest, and run bounded static checks.
+2. CLONE (first acquisition) or SYNC GITHUB (manual fast-forward update) writes only the dedicated local source area `/var/lib/kuz-audit/repositories/`. Verify remote identity, scope, branch and clean state. A restricted approved source snapshot replaces a full clone when acquisition policy requires it.
+3. Select AUDIT CODE independently, confirm the existing Extensa service and resources are available. Audit the selected local revision without GitHub requests, fetch, pull or automatic synchronization. Reject missing or unqualified local sources; do not silently acquire them.
+4. Pin the locally available commit, construct the eligible file manifest, and run bounded static checks. Multiple audits may reuse the same local revision.
 5. Reject concurrent KUZ-AUDIT jobs and verify the configured local Extensa API and expected model identity before inference.
 6. Run structured local inference, validate findings and produce the report.
 7. Make reports downloadable locally; publish only the validated public-safe projection in this repository when publication is authorized.
@@ -165,7 +165,7 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 
 - Manual on-demand inference only; no scheduled audit, at most one KUZ-AUDIT job at a time.
 - The administrator confirms resource availability. KUZ-AUDIT does not inspect training metrics, allocate GPU memory or manage other projects. KUZAI-TRAIN is only an optional source-code audit target, not a runtime dependency.
-- No changes to audited source repositories or production checkouts.
+- No changes to audited source repositories or production checkouts. CLONE and SYNC GITHUB are manual, separate acquisition jobs; AUDIT CODE uses only qualified local source, with no source network access.
 - Detailed audit reports are private; only independently validated public projections can be published here.
 - No arbitrary command execution by Qwen, no credentials in prompts, no raw protected data.
 - No V87 launch, training, optimizer operation, checkpoint mutation or BLIND access.
