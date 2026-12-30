@@ -8,6 +8,8 @@ Status: MANUAL GOGIT-LITE DEVELOPMENT RECEIPTS VERIFIED / AUTOMATIC AUDIT PUBLIC
 
 The only publication destination is https://github.com/Kusanagi8200/KUZ-AUDIT on the verified configured branch (initial target main). Audited source repositories are read-only remotes and must never receive audit commits, issues, comments, branches or pushes.
 
+Source acquisition (CLONE / SYNC GITHUB) is manual and separate from AUDIT CODE. Analysis reads only qualified local source; it never contacts the source remote. An explicitly authorized central report publication is a distinct outbound operation after analysis.
+
 An explicit operator audit action may authorize automatic publication of that operation's validated public-safe projection only when the UI clearly signals that behavior and the repository policy permits it. AUDIT LOCAL never authorizes publication. GOGIT as a ChatGPT review command is read-only and does not authorize corrections, new publications, training or deployment. Automatic audit publication logic is not active in this documentation baseline.
 
 ---
