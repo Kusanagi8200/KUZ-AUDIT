@@ -33,11 +33,11 @@ Operator-reported FHC2 result: 9/9 public repository main refs accessible via re
 
 ---
 
-#### **`STEP 02C - PILOT SOURCE POLICY PROPOSAL`**
+#### **`STEP 02C - PILOT SOURCE POLICY APPROVED (2026-12-30)`**
 
-Approve only the four exact candidate Python paths above at the verified Mini-Kuzai commit for the initial code-only pilot. Use exact commit-pinned, allowlisted regular-file retrieval, not a full clone or an unrestricted checkout. Verify Git blob SHA, size and local SHA-256, reject unexpected types, symlinks, LFS pointers, binary material, sensitive content and any path outside the approved manifest. Review candidate code for protected content before model ingestion; do not import or execute it. Additional code requires explicit scope expansion, and excluded dependencies must be identified as coverage limitations. Other repositories remain disabled until their own source policies are qualified.
+The operator approved only the four exact candidate Python paths above at the verified Mini-Kuzai commit for the initial code-only pilot. Use exact commit-pinned, allowlisted regular-file retrieval, not a full clone or an unrestricted checkout. Verify Git blob SHA, size and local SHA-256, reject unexpected types, symlinks, LFS pointers, binary material, sensitive content and any path outside the approved manifest. Review candidate code for protected content before model ingestion; do not import or execute it. Additional code requires explicit scope expansion, and excluded dependencies must be identified as coverage limitations. Other repositories remain disabled until their own source policies are qualified.
 
-The pilot allowlist is proposed, not enabled. The next authorization is the operator's approval of this limited scope; installation and live inference remain separately gated.
+The pilot allowlist is approved, not enabled. No source content was acquired or classified by this approval. Step 02 is closed for initial pilot design; actual restricted retrieval and file-content classification are mandatory subsequent gates, and all other repositories remain disabled pending qualification. Next: KUZ-AUDIT-03A, isolated persistent directory skeleton only; installation execution and live inference remain separately gated.
 
 ---
 

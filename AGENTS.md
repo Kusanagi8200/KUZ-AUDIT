@@ -1,6 +1,6 @@
 # KUZ-AUDIT - PROJECT WORKING RULES
 
-Status: DESIGN BASELINE / STEPS 01, 02A AND 02B (PUBLIC ACCESS) PASSED / STEP 02C PILOT SCOPE REVIEW NEXT
+Status: DESIGN BASELINE / STEP 02 PILOT SCOPE APPROVED / STEP 03A ISOLATED LOCAL SKELETON NEXT
 
 - At every project resumption read README.md, docs/IMPLEMENTATION-ROADMAP.md, relevant technical documentation and the latest verified GitHub evidence before proposing the next step. Do not invent live host state from documentation.
 - Read docs/SECURITY-POLICY.md, docs/INFERENCE-COEXISTENCE.md and docs/GOGIT-WORKFLOW.md before changing project behavior.

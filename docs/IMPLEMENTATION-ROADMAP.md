@@ -1,6 +1,6 @@
 # KUZ-AUDIT - IMPLEMENTATION ROADMAP
 
-Status: DESIGN / TECHNICAL PREFLIGHT PASSED / SOURCE QUALIFICATION NEXT
+Status: DESIGN / TECHNICAL PREFLIGHT AND PILOT POLICY PASSED / ISOLATED SKELETON NEXT
 Execution target (future): FHC2
 Installation: NOT AUTHORIZED / NOT STARTED
 
@@ -12,8 +12,8 @@ Installation: NOT AUTHORIZED / NOT STARTED
 | --- | --- | --- | --- |
 | 00 | Documentation baseline | Repository architecture, scope and security rules committed; operator-controlled inference design revised 2026-12-30 | PASS |
 | 01 | Read-only FHC2 technical preflight | Host and dependencies, Apache configuration, Python SQLite, storage, Git reference, model discovery and observed service-state preservation | PASS - OPERATOR REPORTED |
-| 02 | Freeze operational inventory and source policy | Verified canonical remotes/branches, disk estimates, private access, explicit file allowlists, BLIND acquisition exclusion | IN PROGRESS - 02A METADATA PASS / 02B-R1 PUBLIC ACCESS PASS / 02C NEXT |
-| 03 | Isolated local skeleton and sync worker | Approved installation, dedicated identities/paths, backup verified, source-only credentials, clone/update/ref validation, dirty/divergent refusal | PENDING |
+| 02 | Freeze operational inventory and source policy | Verified canonical remotes/branches, disk estimates, private access, explicit file allowlists, BLIND acquisition exclusion | PASS FOR PILOT DESIGN - 02A METADATA, 02B-R1 PUBLIC ACCESS, 02C OPERATOR APPROVAL; REMAINING REPOS DEFERRED |
+| 03 | Isolated local skeleton and sync worker | Dedicated identities/paths, verified backups, restricted pinned acquisition, source-only access, validation and refusal tests | NEXT - 03A PERSISTENT ROOT-ONLY SKELETON |
 | 04 | UI and durable job queue | Authenticated bounded operations, asynchronous status/download, cancellation, negative access tests; mocked backend | PENDING |
 | 05 | Static audit and report contract | Deterministic fixtures, missing/partial coverage represented, immutable IDs, public/private output tests | PENDING |
 | 06 | Application-local single-audit guard | Manual operator confirmation, atomic single-job admission, duplicate/concurrency rejection, mock timeout/cancel/crash recovery | PENDING |
@@ -31,7 +31,7 @@ Gate order is deliberate: no live inference until the application-local single-a
 
 STEP 01 has been accepted from the operator's 2026-12-30 read-only terminal evidence under the simplified design: Apache configuration, PHP/Python/Git availability, Python SQLite in-memory test, storage, existing Extensa model discovery and the expected KUZ-AUDIT Git reference passed; observed service identities remained unchanged. SQLite CLI and PHP SQLite drivers were absent and are not required for this Python-owned queue. No live inference, installation or training state qualification is claimed. Raw infrastructure output remains private.
 
-KUZ-AUDIT-02A remote metadata checkpoint: the 11 configured canonical remote identities and branch refs were verified via GitHub. KUZ-AUDIT-02B-R1 public-access checkpoint: the operator reported 9/9 public remote refs accessible directly from FHC2, no clone, no installation and no BLIND access. Two authenticated repositories remain deferred. The next step is KUZ-AUDIT-02C: approve the explicit code-only pilot allowlist and restricted commit-pinned acquisition policy in [repository scope](REPOSITORY-SCOPE.md). No source blob acquisition or repository activation is authorized by the access check; remaining repository-specific policies can be reviewed independently later.
+KUZ-AUDIT-02A remote metadata checkpoint: the 11 configured canonical remote identities and branch refs were verified via GitHub. KUZ-AUDIT-02B-R1 public-access checkpoint: the operator reported 9/9 public remote refs accessible directly from FHC2, no clone, no installation and no BLIND access. Two authenticated repositories remain deferred. The operator approved KUZ-AUDIT-02C on 2026-12-30: the explicit four-file code-only Mini-Kuzai pilot allowlist and restricted commit-pinned acquisition policy in [repository scope](REPOSITORY-SCOPE.md). Gate 02 is accepted for the initial pilot design only; actual safe acquisition and content classification remain pending, all repositories remain disabled, and remaining repository-specific policies will be qualified independently. Next: KUZ-AUDIT-03A, create only the persistent isolated root-owned application/config/state directory skeleton on FHC2 after explicit execution by the operator. Do not create a service, install dependencies, configure Apache, acquire source or enable runtime. Verify paths are absent first, preserve the absence inventory with SHA-256, then verify exact ownership and permissions.
 
 Install/deploy gates require a separate explicit decision, verified timestamped backups and integrity where relevant, and host-level preflight/negative tests. No production service changes or automatic publication activation follow from this documentation commit.
 
@@ -63,9 +63,9 @@ BLIND_ACCESS_AUTHORIZED=0
 REPOSITORY_METADATA_CHECK=PASS
 PUBLIC_REMOTE_ACCESS_CHECK=PASS
 PRIVATE_REMOTE_ACCESS=DEFERRED
-PILOT_ALLOWLIST_APPROVED=0
+PILOT_ALLOWLIST_APPROVED=1
 SOURCE_ACQUISITION_QUALIFIED=0
-NEXT_ACTION=KUZ-AUDIT-02C-PILOT-SCOPE
+NEXT_ACTION=KUZ-AUDIT-03A-ISOLATED-SKELETON
 ```
 
 The flags describe the design and explicitly attested STEP 01 and STEP 02 checkpoints, not ongoing observations of the live FHC2 system.
