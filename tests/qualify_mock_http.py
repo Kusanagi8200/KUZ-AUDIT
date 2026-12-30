@@ -5,7 +5,7 @@ trusted server identity and TLS metadata ONLY for this isolated test. No real
 TLS, production Apache authentication, source acquisition or inference occurs.
 """
 import base64
-import http.client
+import http.client as http_client
 from http.cookies import SimpleCookie
 from html.parser import HTMLParser
 import os
@@ -140,7 +140,7 @@ def run():
                 if fields is not None:
                     body = urlencode(fields)
                     headers["Content-Type"] = "application/x-www-form-urlencoded"
-                conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                conn = http_client.HTTPConnection("127.0.0.1", port, timeout=5)
                 try:
                     conn.request(method, path, body=body, headers=headers)
                     r = conn.getresponse()
@@ -206,7 +206,7 @@ def run():
                         try:
                             first = http("GET", "/index.php", authenticated=False)
                             break
-                        except (ConnectionRefusedError, ConnectionResetError, http.client.RemoteDisconnected):
+                        except (ConnectionRefusedError, ConnectionResetError, http_client.RemoteDisconnected):
                             require(time.monotonic() < deadline, "PHP_FIXTURE_TIMEOUT")
                             time.sleep(0.05)
                     check(first[0] == 403, "UNAUTHENTICATED_DENIED")
