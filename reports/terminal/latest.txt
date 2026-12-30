@@ -1,26 +1,68 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-30T22:26:07Z
-SOURCE_COMMIT=c12b84df7e259ad2e6cec257864840525cf26160
+TIMESTAMP_UTC=2026-12-30T22:30:28Z
+SOURCE_COMMIT=3cd2aeac34947f51fbe5ff139ea2800decdc7164
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-ANCHOR=PYTHON_MAIN | MATCHES=1 | STATUS=PASS
-ANCHOR=PHP_ACTION_VALIDATION | MATCHES=0 | STATUS=FAIL
-ANCHOR=HTML_REPOSITORY_TABLE | MATCHES=1 | STATUS=PASS
-ANCHOR=HTML_SECTION | MATCHES=1 | STATUS=PASS
-ANCHOR=JS_BUSY | MATCHES=1 | STATUS=PASS
-ANCHOR=JS_BUTTON_CALLBACK | MATCHES=0 | STATUS=FAIL
-ANCHOR=JS_REPORT_COUNTER | MATCHES=1 | STATUS=PASS
-ANCHOR=JS_ROW_INSERT | MATCHES=1 | STATUS=PASS
-ANCHOR=JS_LAST_RESULT | MATCHES=1 | STATUS=PASS
-ANCHOR=JS_EMPTY_TABLE | MATCHES=1 | STATUS=PASS
-ANCHOR=JS_MESSAGE | MATCHES=1 | STATUS=PASS
-ANCHOR=JS_REFRESH | MATCHES=1 | STATUS=PASS
-INCOMPATIBLE_ANCHORS=2
-STEP_ID=KUZ-AUDIT-D3E-0102-R1-DIAGNOSTIC
+=== PHP ACTION ROUTING ===
+0103: if (
+0104:     count($data) === 1
+0105:     && is_string($data['url'] ?? null)
+0106: ) {
+0107:     $result = requestWorker([
+0108:         'operation' => 'ADD',
+0109:         'url' => $data['url'],
+0110:     ]);
+0111:
+0112:     reply($result, ($result['ok'] ?? false) ? 202 : 409);
+0113: }
+0114:
+0115: if (
+0116:     count($data) !== 2
+0117:     || !is_string($data['id'] ?? null)
+0118:     || !is_string($data['action'] ?? null)
+0119:     || !in_array($data['action'], ['CLONE','SYNC','AUDIT'], true)
+0120: ) {
+0121:     reply(['ok' => false], 400);
+0122: }
+0123:
+0124: $result = requestWorker([
+0125:     'operation' => 'ENQUEUE',
+0126:     'id' => $data['id'],
+0127:     'action' => $data['action'],
+0128: ]);
+0129:
+0130: reply($result, ($result['ok'] ?? false) ? 202 : 409);
+=== JAVASCRIPT BUTTON FUNCTION ===
+0668:     function button(container, label, action, repository, disabled) {
+0669:         const element = document.createElement("button");
+0670:         element.type = "button";
+0671:         element.textContent = label;
+0672:         element.disabled = disabled;
+0673:
+0674:         element.addEventListener("click", () => submit({
+0675:             id: repository.id,
+0676:             action: action
+0677:         }));
+0678:
+0679:         container.appendChild(element);
+0680:     }
+0681:
+0682:     async function refresh() {
+0683:         if (busy) return;
+0684:
+0685:         try {
+0686:             const response = await fetch("control.php", {
+0687:                 cache: "no-store",
+0688:                 credentials: "same-origin"
+0689:             });
+0690:
+0691:             const data = await response.json();
+0692:
+STEP_ID=KUZ-AUDIT-D3E-0102-R2-ANCHORS
 STEP_STATUS=PASS
 APPLICATION_MODIFIED=0
 DATABASE_MODIFIED=0
 SERVICE_RESTARTED=0
-NEXT_ACTION=CORRECT_PATCH_ANCHORS
+NEXT_ACTION=INSTALL_REMOVE_HIDE_CORRECTED
