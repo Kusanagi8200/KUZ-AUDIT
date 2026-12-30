@@ -14,7 +14,7 @@ Default initial use: FULL on a small, approved Mini-Kuzai source subset after qu
 
 #### **`ANALYSIS PIPELINE`**
 
-1. Git identity, sync and commit pinning.
+1. Verify qualified local source identity and pin the exact local commit. No source network access or Git synchronization during audit; CLONE and SYNC GITHUB are distinct manual operations.
 2. Build eligible source manifest with file/blob hashes, sizes and reason-coded exclusions.
 3. Deterministic analysis: parse syntax without import/execution, inventory definitions/imports/calls where supported, build a dependency map, compare documented contracts to code/config and run explicitly qualified static checks. Record tool names/versions and actual outcomes. Unsupported analysis is not PASS.
 4. Chunk by symbol/module where possible, with path, line ranges, commit, file hash and bounded neighboring/dependency context. If cannot fit, partition without dropping coverage silently.
