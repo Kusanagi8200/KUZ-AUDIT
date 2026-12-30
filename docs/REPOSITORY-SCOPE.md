@@ -27,7 +27,17 @@ The first candidate pilot remains Mini-Kuzai. At the observed public source comm
 
 These are candidate allowlist entries, not approved content or a completed source review. No source blob, scientific data, checkpoint or BLIND path was acquired by this metadata check. The initial pilot must retrieve only explicitly approved, commit-pinned code files through a narrow read-only acquisition path; the full clone remains blocked until protected-data exclusion can be independently established. Validate size, type, provenance and content sensitivity before model ingestion. Do not run/import the source code.
 
-Next: KUZ-AUDIT-02B - verify FHC2 read-only public remote accessibility and finalize the pilot source acquisition policy. Keep all repositories disabled until their applicable source gates are passed.
+#### **`STEP 02B-R1 - PUBLIC REMOTE ACCESS CHECKPOINT (2026-12-30)`**
+
+Operator-reported FHC2 result: 9/9 public repository main refs accessible via read-only Git remote queries; two authenticated repositories deferred. No clone, BLIND access or installation. This verifies public remote reachability only, not private credential scope or source-content safety. The initial storage preflight passed; the four candidate code blobs total 104662 bytes of observed Git metadata size, not actual clone size. No source was acquired.
+
+---
+
+#### **`STEP 02C - PILOT SOURCE POLICY PROPOSAL`**
+
+Approve only the four exact candidate Python paths above at the verified Mini-Kuzai commit for the initial code-only pilot. Use exact commit-pinned, allowlisted regular-file retrieval, not a full clone or an unrestricted checkout. Verify Git blob SHA, size and local SHA-256, reject unexpected types, symlinks, LFS pointers, binary material, sensitive content and any path outside the approved manifest. Review candidate code for protected content before model ingestion; do not import or execute it. Additional code requires explicit scope expansion, and excluded dependencies must be identified as coverage limitations. Other repositories remain disabled until their own source policies are qualified.
+
+The pilot allowlist is proposed, not enabled. The next authorization is the operator's approval of this limited scope; installation and live inference remain separately gated.
 
 ---
 

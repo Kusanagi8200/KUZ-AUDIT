@@ -33,7 +33,7 @@ Select a section to expand or collapse its contents. All sections are closed by 
 | Software implementation | NOT STARTED |
 | FHC2 installation | NOT STARTED |
 | FHC2 technical preflight (01) | PASS - operator-reported, 2026-12-30 |
-| Repository/source qualification (02) | IN PROGRESS - 11/11 remote identities and refs verified; source gates pending |
+| Repository/source qualification (02) | IN PROGRESS - 11/11 GitHub refs and 9/9 public FHC2 accesses verified; pilot allowlist approval next |
 | Runtime activation | DISABLED |
 | Live inference qualification | NOT RUN |
 | Single-audit application guard | NOT IMPLEMENTED |
