@@ -1,6 +1,6 @@
 # KUZ-AUDIT - ARCHITECTURE
 
-Status: PROPOSED / DESIGN ONLY
+Status: PILOT SKELETON AND SOURCE MODULE IMPLEMENTED / APPLICATION RUNTIME NOT DEPLOYED
 Target: FHC2
 Baseline: 0.2 (2026-12-30) - operator-controlled inference
 
@@ -58,12 +58,13 @@ PHP does not invoke arbitrary subprocesses. Use a fixed, authenticated local ser
     reports/private/                # complete local reports
     reports/public-ready/           # validated publication candidates
     cache/                          # private analysis cache
-    audit.sqlite3                   # worker-managed state
+    state/                          # private worker-owned state directory
+        audit.sqlite3               # planned worker-managed database
     publisher/                      # isolated KUZ-AUDIT publication checkout
 /run/kuz-audit/                      # proposed socket and volatile runtime state
 ```
 
-These are proposed paths, not discovered directories. Host-specific permissions, mount options, disk budget, operating accounts and service names must be verified/frozen before installation. Source clones and reports must not be inside the Apache DocumentRoot. The deploy checkout and the publisher checkout are different from source clones. No credential material is committed.
+The operator-reported 03A/03B receipts verify the persistent skeleton and restricted worker identity; the SQLite database, runtime socket and deployed application files remain proposed. Host-specific permissions, mount options, disk budget, operating accounts and service names must be verified/frozen before installation. Source clones and reports must not be inside the Apache DocumentRoot. The deploy checkout and the publisher checkout are different from source clones. No credential material is committed.
 
 ---
 

@@ -1,6 +1,6 @@
 # KUZ-AUDIT - REPOSITORY SCOPE
 
-Status: DESIGN BASELINE / NO ACTIVE CLONES
+Status: FOUR-FILE PILOT SNAPSHOT ACQUIRED / NO FULL SOURCE CLONES
 
 ---
 
@@ -37,7 +37,7 @@ Operator-reported FHC2 result: 9/9 public repository main refs accessible via re
 
 The operator approved only the four exact candidate Python paths above at the verified Mini-Kuzai commit for the initial code-only pilot. Use exact commit-pinned, allowlisted regular-file retrieval, not a full clone or an unrestricted checkout. Verify Git blob SHA, size and local SHA-256, reject unexpected types, symlinks, LFS pointers, binary material, sensitive content and any path outside the approved manifest. Review candidate code for protected content before model ingestion; do not import or execute it. Additional code requires explicit scope expansion, and excluded dependencies must be identified as coverage limitations. Other repositories remain disabled until their own source policies are qualified.
 
-The pilot allowlist is approved, not enabled. No source content was acquired or classified by this approval. Step 02 is closed for initial pilot design; actual restricted retrieval and file-content classification are mandatory subsequent gates, and all other repositories remain disabled pending qualification. Next: KUZ-AUDIT-03A, isolated persistent directory skeleton only; installation execution and live inference remain separately gated.
+The pilot allowlist is approved, not enabled for application runtime. Step 02 is closed for the initial pilot design. Subsequent 03C and 03D-R1 operator receipts attest retrieval of the four exact pinned Git blobs, SHA-256 integrity and basic static screening (3388 lines, 87 functions, 8 classes); no full clone or inference. These results do not certify content safety. Step 03E adds [the versioned pilot source module](../engine/pilot_source.py) and [synthetic tests](../tests/test_pilot_source.py); qualification on FHC2 and content review before inference remain pending. All other repositories remain disabled pending qualification.
 
 ---
 

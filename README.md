@@ -1,6 +1,6 @@
 #### **`KUZ-AUDIT`**
 
-[![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZ-AUDIT)&#8202;![KUZ-AUDIT](https://img.shields.io/badge/KUZ--AUDIT-FFFFFF?style=flat-square)&#8202;![PHP](https://img.shields.io/badge/PHP-555555?style=flat-square)&#8202;![PYTHON](https://img.shields.io/badge/PYTHON-555555?style=flat-square)&#8202;![SQLITE](https://img.shields.io/badge/SQLITE-555555?style=flat-square)&#8202;![EXTENSA](https://img.shields.io/badge/EXTENSA-555555?style=flat-square)&#8202;![QWEN4-35B-A3B](https://img.shields.io/badge/QWEN4--35B--A3B-555555?style=flat-square)&#8202;![GOGIT](https://img.shields.io/badge/GOGIT-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-DESIGN%20ONLY-FFFFFF?style=flat-square)
+[![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZ-AUDIT)&#8202;![KUZ-AUDIT](https://img.shields.io/badge/KUZ--AUDIT-FFFFFF?style=flat-square)&#8202;![PHP](https://img.shields.io/badge/PHP-555555?style=flat-square)&#8202;![PYTHON](https://img.shields.io/badge/PYTHON-555555?style=flat-square)&#8202;![SQLITE](https://img.shields.io/badge/SQLITE-555555?style=flat-square)&#8202;![EXTENSA](https://img.shields.io/badge/EXTENSA-555555?style=flat-square)&#8202;![QWEN4-35B-A3B](https://img.shields.io/badge/QWEN4--35B--A3B-555555?style=flat-square)&#8202;![GOGIT](https://img.shields.io/badge/GOGIT-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-PILOT%20SOURCE%20IMPLEMENTATION-FFFFFF?style=flat-square)
 
 ---
 
@@ -30,10 +30,10 @@ Select a section to expand or collapse its contents. All sections are closed by 
 | --- | --- |
 | Design baseline | DOCUMENTED |
 | GitHub repository | INITIALIZED |
-| Software implementation | NOT STARTED |
-| FHC2 installation | NOT STARTED |
+| Software implementation | PILOT SOURCE MODULE / 15 SYNTHETIC TESTS PASS |
+| FHC2 installation | ISOLATED DIRECTORIES AND WORKER IDENTITY VERIFIED; CODE NOT DEPLOYED |
 | FHC2 technical preflight (01) | PASS - operator-reported, 2026-12-30 |
-| Repository/source qualification (02) | PASS FOR PILOT DESIGN - 11/11 GitHub refs, 9/9 public FHC2 accesses, four-file allowlist approved; actual acquisition pending |
+| Repository/source qualification (02) | PASS FOR PILOT DESIGN - 11/11 GitHub refs, 9/9 public FHC2 accesses, four-file allowlist approved; manual pinned acquisition and static screening passed |
 | Runtime activation | DISABLED |
 | Live inference qualification | NOT RUN |
 | Single-audit application guard | NOT IMPLEMENTED |
@@ -42,7 +42,7 @@ Select a section to expand or collapse its contents. All sections are closed by 
 | Mini-Kuzai training | NOT AUTHORIZED BY THIS PROJECT |
 | BLIND access | PROHIBITED |
 
-This repository contains the design, not an installed or validated runtime. Paths, services and interfaces described here are proposed unless explicitly identified as existing documented references.
+This repository contains the design and first restricted pilot source module, not an installed application runtime. The FHC2 skeleton, worker identity, four-file acquisition and static screening have operator-reported receipts; no live inference, content certification or service deployment is claimed.
 
 
 </details>
