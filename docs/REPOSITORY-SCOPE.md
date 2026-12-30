@@ -37,18 +37,20 @@ Operator-reported FHC2 result: 9/9 public repository main refs accessible via re
 
 The operator approved only the four exact candidate Python paths above at the verified Mini-Kuzai commit for the initial code-only pilot. Use exact commit-pinned, allowlisted regular-file retrieval, not a full clone or an unrestricted checkout. Verify Git blob SHA, size and local SHA-256, reject unexpected types, symlinks, LFS pointers, binary material, sensitive content and any path outside the approved manifest. Review candidate code for protected content before model ingestion; do not import or execute it. Additional code requires explicit scope expansion, and excluded dependencies must be identified as coverage limitations. Other repositories remain disabled until their own source policies are qualified.
 
-The pilot allowlist is approved, not enabled for application runtime. Step 02 is closed for the initial pilot design. Subsequent 03C and 03D-R1 operator receipts attest retrieval of the four exact pinned Git blobs, SHA-256 integrity and basic static screening (3388 lines, 87 functions, 8 classes); no full clone or inference. These results do not certify content safety. Step 03E adds [the versioned pilot source module](../engine/pilot_source.py) and [synthetic tests](../tests/test_pilot_source.py); qualification on FHC2 and content review before inference remain pending. All other repositories remain disabled pending qualification.
+The pilot allowlist is approved, not enabled for application runtime. Step 02 is closed for the initial pilot design. Subsequent 03C and 03D-R1 operator receipts attest retrieval of the four exact pinned Git blobs, SHA-256 integrity and basic static screening (3388 lines, 87 functions, 8 classes); no full clone or inference. These results do not certify content safety. Step 03E adds [the versioned pilot source module](../engine/pilot_source.py) and [synthetic tests](../tests/test_pilot_source.py); 03F qualified the module and its 15 offline tests on FHC2; content review before inference remains pending. All other repositories remain disabled pending qualification.
 
 ---
 
 #### **`DEDICATED CLONES AND SYNCHRONIZATION`**
+
+CLONE and SYNC GITHUB are separate, explicitly initiated web operations. Their only source storage root is `/var/lib/kuz-audit/repositories/` (restricted approved snapshots under `/var/lib/kuz-audit/snapshots/`). No scheduled synchronization. AUDIT CODE does not contact GitHub or refresh source automatically. It uses an already-qualified local revision and fails closed if unavailable. The four-file pilot remains restricted; a full clone is not yet authorized.
 
 1. Resolve repository ID from the trusted inventory, never from a browser-supplied path or URL.
 2. Use a dedicated checkout under the verified audit repository root; no production worktrees, external backup disks or scientific runtime data.
 3. Clone only the approved remote with read-only credentials where necessary, no submodule recursion or automatic Git LFS payload download.
 4. Before update, verify exact remote identity, expected branch, clean/staged/untracked state and no in-progress operation. Verify local path containment and ownership.
 5. Fetch the intended branch; reject divergence, unexpected remote/branch, history rewind or local-only commits. Fast-forward only (equivalent to `git pull --ff-only` under the verified configuration).
-6. Confirm HEAD equals the fetched expected remote commit and record observation time; recheck remote ref before pinning. If it advanced, bounded re-sync or stop rather than mix states.
+6. During the explicit acquisition job, confirm HEAD equals the fetched expected remote commit and record observation time; if the verified remote ref advanced, bounded re-sync or stop. During an audit, verify only local state and pin the already acquired revision. Remote freshness is intentionally not asserted.
 7. Record commit SHA, tree SHA, branch, remote identity and local manifest SHA-256. Audit that exact commit, not a live mutable checkout.
 
 Do not force-pull, reset, clean, fetch arbitrary remotes, write audited refs remotely or recover a divergent clone automatically. Source remote credentials must be incapable of publishing. No audited repository receives reports or modifications.
