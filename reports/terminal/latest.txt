@@ -1,68 +1,69 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-30T22:30:28Z
-SOURCE_COMMIT=3cd2aeac34947f51fbe5ff139ea2800decdc7164
+TIMESTAMP_UTC=2026-12-30T22:31:37Z
+SOURCE_COMMIT=771640db4246cae8cd3b1385a7eadaabb3e36aa5
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-=== PHP ACTION ROUTING ===
-0103: if (
-0104:     count($data) === 1
-0105:     && is_string($data['url'] ?? null)
-0106: ) {
-0107:     $result = requestWorker([
-0108:         'operation' => 'ADD',
-0109:         'url' => $data['url'],
-0110:     ]);
-0111:
-0112:     reply($result, ($result['ok'] ?? false) ? 202 : 409);
-0113: }
-0114:
-0115: if (
-0116:     count($data) !== 2
-0117:     || !is_string($data['id'] ?? null)
-0118:     || !is_string($data['action'] ?? null)
-0119:     || !in_array($data['action'], ['CLONE','SYNC','AUDIT'], true)
-0120: ) {
-0121:     reply(['ok' => false], 400);
-0122: }
-0123:
-0124: $result = requestWorker([
-0125:     'operation' => 'ENQUEUE',
-0126:     'id' => $data['id'],
-0127:     'action' => $data['action'],
-0128: ]);
-0129:
-0130: reply($result, ($result['ok'] ?? false) ? 202 : 409);
-=== JAVASCRIPT BUTTON FUNCTION ===
-0668:     function button(container, label, action, repository, disabled) {
-0669:         const element = document.createElement("button");
-0670:         element.type = "button";
-0671:         element.textContent = label;
-0672:         element.disabled = disabled;
-0673:
-0674:         element.addEventListener("click", () => submit({
-0675:             id: repository.id,
-0676:             action: action
-0677:         }));
-0678:
-0679:         container.appendChild(element);
-0680:     }
-0681:
-0682:     async function refresh() {
-0683:         if (busy) return;
-0684:
-0685:         try {
-0686:             const response = await fetch("control.php", {
-0687:                 cache: "no-store",
-0688:                 credentials: "same-origin"
-0689:             });
-0690:
-0691:             const data = await response.json();
-0692:
-STEP_ID=KUZ-AUDIT-D3E-0102-R2-ANCHORS
+/opt/KUZ-AUDIT/dynamic/dynamic.py: Réussi
+/var/www/html/KUZ-AUDIT/index.php: Réussi
+/var/www/html/KUZ-AUDIT/control.php: Réussi
+SOURCE_VERSION_VERIFIED=PASS
+ANCHOR_PYTHON_MAIN=PASS
+ANCHOR_PHP_ACTION_ROUTING=PASS
+ANCHOR_HTML_SECTION=PASS
+ANCHOR_JS_BUSY=PASS
+ANCHOR_JS_BUTTON_CALLBACK=PASS
+ANCHOR_JS_REPORT_COUNTER=PASS
+ANCHOR_JS_ROW_INSERT=PASS
+ANCHOR_JS_MANAGEMENT_BUTTONS=PASS
+ANCHOR_JS_EMPTY_TABLE=PASS
+ANCHOR_JS_OPERATION_MESSAGE=PASS
+ANCHOR_JS_REFRESH=PASS
+PATCH_PREPARATION=PASS
+No syntax errors detected in /tmp/kuz-audit-d3e-r3-KfsP6d/index.php
+No syntax errors detected in /tmp/kuz-audit-d3e-r3-KfsP6d/control.php
+PATCH_SYNTAX=PASS
+HIDE_TEST=PASS
+UNHIDE_TEST=PASS
+ACTIVE_JOB_PROTECTION=PASS
+REMOVE_SYNTHETIC_CLONE=PASS
+REGISTRY_REMOVAL=PASS
+HISTORICAL_REPORT_PRESERVATION=PASS
+INVALID_PATH_PROTECTION=PASS
+ISOLATED_TESTS=PASS
+QUEUE_IDLE=PASS
+dynamic.py: Réussi
+SHA256SUMS: Réussi
+index.php: Réussi
+control.php: Réussi
+dynamic.sqlite3: Réussi
+BACKUP_INTEGRITY=PASS
+dynamic.py: Réussi
+AUDIT_WORKER_RESTARTED=1
+SQLITE_MIGRATION=PASS
+EXISTING_REPOSITORIES_PRESERVED=PASS
+HTTP_FRONTEND=200
+HTTP_CONTROL_API=200
+VISIBILITY_API=PASS
+REMOVE_CONFIRMATION=PASS
+REGISTERED_REPOSITORIES=2
+dynamic.py: Réussi
+SHA256SUMS: Réussi
+index.php: Réussi
+control.php: Réussi
+dynamic.sqlite3: Réussi
+EXTENSA_PID_UNCHANGED=PASS
+FINAL_BACKUP_INTEGRITY=PASS
+REMOVE_ENABLED=1
+HIDE_ENABLED=1
+UNHIDE_ENABLED=1
+STEP_ID=KUZ-AUDIT-D3E-0102-R3
 STEP_STATUS=PASS
-APPLICATION_MODIFIED=0
-DATABASE_MODIFIED=0
-SERVICE_RESTARTED=0
-NEXT_ACTION=INSTALL_REMOVE_HIDE_CORRECTED
+LAST_STAGE=COMPLETE
+EXIT_CODE=0
+NEXT_ACTION=BROWSER_MANAGEMENT_VALIDATION
+PRODUCTION_REPOSITORIES_REMOVED=0
+GITHUB_REPOSITORIES_MODIFIED=0
+TRAINING_STARTED=0
+BLIND_ACCESS=0
