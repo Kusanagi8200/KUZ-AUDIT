@@ -16,7 +16,8 @@ The UI and worker communicate through bounded application state. The model recei
 Operator -> authenticated PHP UI -> local bounded queue
                                   -> read-only report download
                                   -> job status and progress
-Worker -> single-audit guard -> source sync helper -> dedicated clones -> pinned source manifest
+CLONE / SYNC GITHUB -> source sync helper -> dedicated local clones or approved snapshots
+AUDIT CODE -> single-audit guard -> local pinned source manifest (no source network)
        -> deterministic analyzer -> bounded model client -> Extensa
        -> finding validator -> private artifact store
        -> public projection validator -> separate publisher -> KUZ-AUDIT
@@ -73,9 +74,10 @@ The operator-reported 03A/03B receipts verify the persistent skeleton and restri
 Local-only management UI with the established KUZAI-MONITOR visual language. The repository table shows name, last synchronization, branch/SHA, audit status, last result, findings summary (public-safe or authenticated private view), elapsed time and report download controls.
 
 Actions:
-- SYNC ALL / SYNC REPO: manual clone or fast-forward update; CPU/network only.
-- AUDIT CODE: operator confirms availability of the existing inference service and coordination of other workloads; fresh source synchronization followed by an evidence-based audit if all application gates pass. Reject an already active KUZ-AUDIT audit.
-- AUDIT LOCAL: same manual availability confirmation and single-audit checks, with private-only output; publication is never implicit for this operation.
+- CLONE: manual first acquisition into the isolated repository root, subject to per-repository acquisition policy. An approved restricted snapshot replaces a full clone where required.
+- SYNC GITHUB: manual fast-forward update of a qualified dedicated clone (or reviewed restricted snapshot renewal); CPU/network only. No background synchronization.
+- AUDIT CODE: use only the already acquired qualified local revision; no GitHub request, fetch, pull or implicit sync. Display local commit and last acquisition time. Reject missing/unqualified local source and concurrent jobs. Operator confirms availability of Extensa and coordinates other workloads.
+- AUDIT LOCAL: same local-source-only analysis, availability confirmation and single-audit checks, with private-only output; publication is never implicit for this operation.
 - CANCEL: cooperative safe cancellation of a queued or active job, not a service kill.
 - DOWNLOAD TXT / MD / JSON: immutable report identifier through authenticated download, never arbitrary filesystem path.
 - HISTORY: inspect previous results for the same repository and source commit.
@@ -89,7 +91,8 @@ The user-visible AUDIT CODE flow may include publication only under a clearly di
 Proposed state machine:
 
 ```text
-REQUESTED -> PREFLIGHT -> SYNCING -> PINNED -> STATIC_ANALYSIS
+CLONE / SYNC: REQUESTED -> PREFLIGHT -> ACQUIRING -> VERIFIED -> COMPLETE
+AUDIT: REQUESTED -> PREFLIGHT -> LOCAL_PINNED -> STATIC_ANALYSIS
           -> INFERENCE_API_CHECK -> INFERENCE -> VALIDATING -> REPORT_READY
           -> PUBLICATION_GATE -> PUBLISHING -> VERIFIED -> COMPLETE
 
@@ -98,7 +101,7 @@ REPORT_READY -> COMPLETE_LOCAL (local-only or publication not authorized)
 REPORT_READY -> PUBLICATION_BLOCKED (private report retained)
 ```
 
-Every transition records job ID, UTC timestamp, stage result and bounded reason code. Atomically claim at most one active audit within KUZ-AUDIT and reject simultaneous audit requests; use per-repository and publisher synchronization as needed. This is an application scope guard, not a cross-project GPU reservation. An API/model failure, timeout, cancellation or uncertain outstanding inference blocks further requests and requires safe reconciliation before the next manual audit. No automatic retrigger when the service recovers. Preserve partial evidence and actual coverage. A failed stage cannot be marked complete.
+Every transition records job ID, UTC timestamp, stage result and bounded reason code. Atomically claim at most one active job within KUZ-AUDIT in the initial implementation, serializing acquisition and audit to avoid source races; use publisher synchronization as needed. Audit jobs pin the local commit; remote freshness is not checked during audit. This is an application scope guard, not a cross-project GPU reservation. An API/model failure, timeout, cancellation or uncertain outstanding inference blocks further requests and requires safe reconciliation before the next manual audit. No automatic retrigger when the service recovers. Preserve partial evidence and actual coverage. A failed stage cannot be marked complete.
 
 Proposed SQLite tables: repositories, jobs, stage_events, source_manifests, findings, report_artifacts, publication_receipts, cache_index (versioned schema). Store bounded telemetry, normalized finding IDs and artifact hashes; sensitive evidence stays inside restricted private artifacts. WAL mode and backup/restore procedures require qualification. No raw prompts, responses or secrets in public logs.
 
