@@ -166,6 +166,6 @@ $jobs = $status['jobs'] ?? [];
 <?php endif; ?>
 </section>
 </main>
-<footer>KUZNETWORK KUSANAGI 2026</footer>
+<footer>KUZNETWORK KUSANAGI 2027</footer>
 </body>
 </html>

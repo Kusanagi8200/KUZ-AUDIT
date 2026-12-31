@@ -20,4 +20,4 @@ Fail-closed HTTP entry conditions: HTTPS=on, trusted Apache REMOTE_USER matching
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

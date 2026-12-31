@@ -18,4 +18,4 @@ Run `python3 -B -m unittest discover -s tests -p test_job_queue.py -v` from the 
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

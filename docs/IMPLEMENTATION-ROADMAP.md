@@ -81,4 +81,4 @@ The flags describe the design and attested checkpoints through STEP 04C-R1, not 
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

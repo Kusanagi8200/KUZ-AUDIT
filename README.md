@@ -172,4 +172,4 @@ See [repository scope](docs/REPOSITORY-SCOPE.md) and the [disabled example inven
 
 ---
 
-#### **`KUZNETWORK KUSANAGI 2026`**
+#### **`KUZNETWORK KUSANAGI 2027`**

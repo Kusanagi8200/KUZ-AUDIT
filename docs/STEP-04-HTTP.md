@@ -18,4 +18,4 @@ Automated HTTP/HTML and stylesheet checks are not visual browser review. The liv
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

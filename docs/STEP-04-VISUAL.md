@@ -12,4 +12,4 @@ The preview is kept local, not published by GOGIT. The operator must open the ex
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

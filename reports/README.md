@@ -27,4 +27,4 @@ Only approved public-safe artifacts belong in this public repository. No raw mod
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

@@ -68,4 +68,4 @@ source language coverage and private repository access.
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

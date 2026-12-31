@@ -85,4 +85,4 @@ Artifact filenames and identifiers must be validated; downloads are mapped by jo
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

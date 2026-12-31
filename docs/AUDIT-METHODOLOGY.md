@@ -71,4 +71,4 @@ Compare only comparable findings across compatible analyzer/schema versions and 
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

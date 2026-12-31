@@ -64,4 +64,4 @@ Prior benchmark results do not guarantee audit quality or capacity. An explicitl
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027
